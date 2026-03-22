@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>CAPILIVROS | 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #00F0FF; 
+            --primary: #7000FF;
+            --bg: #050508;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background: var(--bg); 
+            color: #E0E0E0; 
+            min-height: 100vh; 
+            padding-bottom: 110px;
+            background-image: radial-gradient(circle at 50% -20%, #1a0033 0%, transparent 50%);
+        }
+
+        header {
+            padding: 50px 25px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+        header h1 { 
+            font-weight: 800; font-size: 2.2rem; letter-spacing: -2px; 
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        header p { color: #666; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+
+        /* NAVEGAÇÃO */
+        nav {
+            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%);
+            width: 92%; max-width: 450px;
+            background: rgba(10, 10, 15, 0.85); backdrop-filter: blur(20px);
+            display: flex; justify-content: space-around; padding: 15px;
+            border-radius: 25px; border: 1px solid var(--glass-border); z-index: 1000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        nav button {
+            background: none; border: none; color: #555; font-size: 0.7rem; font-weight: 600;
+            display: flex; flex-direction: column; align-items: center; gap: 5px; transition: 0.3s;
+            cursor: pointer;
+        }
+        nav button.active-nav { color: var(--accent); }
+        nav button i { font-size: 1.4rem; font-style: normal; }
+
+        section { display: none; padding: 25px 20px; animation: fadeIn 0.4s ease; }
+        section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            padding: 22px; border-radius: 25px; margin-bottom: 15px; position: relative;
+        }
+        
+        input, textarea {
+            width: 100%; padding: 16px; border-radius: 15px; margin-bottom: 12px;
+            border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: white; font-size: 1rem; outline: none;
+        }
+        input:focus { border-color: var(--accent); }
+
+        .main-btn {
+            width: 100%; padding: 18px; border-radius: 15px; border: none;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white; font-weight: 800; cursor: pointer; transition: 0.3s;
+        }
+        .main-btn:active { transform: scale(0.97); }
+
+        .btn-delete {
+            position: absolute; top: 15px; right: 15px;
+            background: rgba(255, 50, 50, 0.2); border: none; color: #ff5555;
+            padding: 6px 12px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; cursor: pointer;
+        }
+
+        #galeriaFotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
+        .img-container { position: relative; aspect-ratio: 1/1; border-radius: 18px; overflow: hidden; border: 1px solid var(--glass-border); }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        #modalLeitura {
+            position: fixed; inset: 0; background: var(--bg); z-index: 2000;
+            display: none; flex-direction: column; padding: 40px 25px; overflow-y: auto;
+        }
+        #modalLeitura.active { display: flex; }
+        .close-modal { align-self: flex-end; padding: 12px 25px; background: var(--accent); color: #000; border-radius: 12px; border: none; font-weight: 800; margin-bottom: 30px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>CAPILIVROS<span>.</span></h1>
+    <p>Engine Literária — 2026</p>
+</header>
+
+<div id="modalLeitura">
+    <button class="close-modal" onclick="fecharModal()">FECHAR</button>
+    <div id="conteudoLeitura"></div>
+</div>
+
+<nav>
+    <button id="btn-inicio" onclick="abrir('inicio', this)" class="active-nav"><i>🏠</i>Início</button>
+    <button id="btn-biblioteca" onclick="abrir('biblioteca', this)"><i>📖</i>Livraria</button>
+    <button id="btn-publicar" onclick="abrir('publicar', this)"><i>✍️</i>Criar</button>
+    <button id="btn-fotos" onclick="abrir('fotos', this)"><i>🖼️</i>Galeria</button>
+    <button id="btn-perfil" onclick="abrir('perfil', this)"><i>👤</i>Perfil</button>
+</nav>
+
+<section id="inicio" class="active">
+    <div class="box">
+        <h2 style="margin-bottom:15px; color: var(--accent);">🌌 Spotlight</h2>
+        <div class="card">
+            <h3>Bem-vinda ao Futuro.</h3>
+            <p style="opacity:0.7; margin-top:10px;">O Capilivros organiza as suas ideias em capítulos imersivos. Comece agora.</p>
+        </div>
+        <img style="width:100%; border-radius: 25px; border: 1px solid var(--glass-border); margin-top:10px;" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800">
+    </div>
+</section>
+
+<section id="biblioteca">
+    <div class="box">
+        <h2 style="margin-bottom:20px;">📖 Todas as Obras</h2>
+        <div id="listaLivros"></div>
+    </div>
+</section>
+
+<section id="publicar">
+    <div class="box">
+        <h2 style="margin-bottom:20px;">📘 Novo Manuscrito</h2>
+        <div class="card">
+            <input id="tituloLivroInput" placeholder="Título do Livro">
+            <textarea id="descricaoLivroInput" rows="2" placeholder="Sinopse ou resumo..."></textarea>
+            
+            <div style="border-top: 1px solid var(--glass-border); margin: 15px 0; padding-top: 15px;">
+                <p style="font-size: 0.7rem; color: var(--accent); font-weight: 800; margin-bottom: 10px;">CAPÍTULO 1</p>
+                <input id="tituloCapitulo" placeholder="Título do Capítulo">
+                <textarea id="textoCapitulo" rows="6" placeholder="Escreva a sua história aqui..."></textarea>
+            </div>
+            <button class="main-btn" onclick="criarLivroCompleto()">PUBLICAR OBRA</button>
+        </div>
+    </div>
+</section>
+
+<section id="fotos">
+    <div class="box">
+        <h2 style="margin-bottom:20px;">🖼 Studio de Inspiração</h2>
+        <label class="main-btn" style="display:block; text-align:center; margin-bottom:20px;">
+            ADICIONAR FOTOS
+            <input type="file" id="inputFotos" multiple hidden>
+        </label>
+        <div id="galeriaFotos"></div>
+    </div>
+</section>
+
+<section id="perfil">
+    <div class="box">
+        <h2 style="margin-bottom:20px;">👤 Identidade Visual</h2>
+        <div class="card">
+            <input id="autorNome" placeholder="Seu nome de autor(a)">
+            <button class="main-btn" onclick="salvarAutor()">SALVAR PERFIL</button>
+        </div>
+        <h3 style="margin: 30px 0 15px; color: var(--accent);">Minhas Publicações</h3>
+        <div id="minhasObras"></div>
+    </div>
+</section>
+
+<script>
+// DADOS E PERSISTÊNCIA
+let autorLocal = localStorage.getItem("capilivros_autor") || "Escritor(a)";
+let livros = JSON.parse(localStorage.getItem("capilivros_livros") || "[]");
+let fotosArray = JSON.parse(localStorage.getItem("capilivros_fotos") || "[]");
+
+// FUNÇÃO DE NAVEGAÇÃO ENTRE ABAS
+function abrir(secao, btn){
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active-nav"));
+    
+    document.getElementById(secao).classList.add("active");
+    if(btn) btn.classList.add("active-nav");
+    
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// PERFIL
+document.getElementById("autorNome").value = autorLocal;
+function salvarAutor(){
+    let n = document.getElementById("autorNome").value;
+    if(n){
+        autorLocal = n;
+        localStorage.setItem("capilivros_autor", n);
+        alert("Perfil sincronizado! ⚡");
+        renderizarTudo();
+    }
+}
+
+// CRIAÇÃO DE LIVRO
+function criarLivroCompleto(){
+    let tit = document.getElementById("tituloLivroInput").value.trim();
+    let desc = document.getElementById("descricaoLivroInput").value.trim();
+    let capTit = document.getElementById("tituloCapitulo").value.trim();
+    let capTxt = document.getElementById("textoCapitulo").value.trim();
+
+    if(!tit || !capTxt) return alert("O título e o texto do capítulo são obrigatórios!");
+
+    let novoLivro = {
+        id: Date.now(),
+        autor: autorLocal,
+        titulo: tit,
+        descricao: desc,
+        capitulos: [{titulo: capTit || "Capítulo 1", texto: capTxt}]
+    };
+
+    livros.push(novoLivro);
+    localStorage.setItem("capilivros_livros", JSON.stringify(livros));
+    
+    // Limpar
+    document.getElementById("tituloLivroInput").value = "";
+    document.getElementById("descricaoLivroInput").value = "";
+    document.getElementById("tituloCapitulo").value = "";
+    document.getElementById("textoCapitulo").value = "";
+
+    renderizarTudo();
+    abrir('biblioteca', document.getElementById('btn-biblioteca'));
+}
+
+// EXCLUSÃO
+function excluirLivro(id){
+    if(confirm("Deseja apagar esta obra permanentemente?")){
+        livros = livros.filter(l => l.id !== id);
+        localStorage.setItem("capilivros_livros", JSON.stringify(livros));
+        renderizarTudo();
+    }
+}
+
+// RENDERIZAÇÃO GERAL
+function renderizarTudo(){
+    // Renderiza Livraria
+    let libDiv = document.getElementById("listaLivros");
+    libDiv.innerHTML = livros.length ? "" : "<p style='opacity:0.4'>Nenhuma obra publicada ainda.</p>";
+    livros.forEach((l) => {
+        libDiv.innerHTML += `
+            <div class="card" onclick="abrirLeitura(${l.id})">
+                <h3 style="color:#fff">${l.titulo}</h3>
+                <p style="color:var(--accent); font-size:0.75rem; font-weight:800; margin-top:5px">POR ${l.autor.toUpperCase()}</p>
+                <p style="margin-top:12px; opacity:0.6; font-size:0.9rem">${l.descricao}</p>
+            </div>`;
+    });
+
+    // Renderiza Perfil (Minhas Obras)
+    let minDiv = document.getElementById("minhasObras");
+    minDiv.innerHTML = "";
+    livros.filter(l => l.autor === autorLocal).forEach(l => {
+        minDiv.innerHTML += `
+            <div class="card">
+                <button class="btn-delete" onclick="event.stopPropagation(); excluirLivro(${l.id})">APAGAR</button>
+                <h4>${l.titulo}</h4>
+            </div>`;
+    });
+
+    // Renderiza Galeria
+    let galDiv = document.getElementById("galeriaFotos");
+    galDiv.innerHTML = "";
+    fotosArray.forEach((f, index) => {
+        galDiv.innerHTML += `
+            <div class="img-container">
+                <button class="btn-delete" onclick="excluirFoto(${index})" style="z-index:10; padding: 5px 10px;">✕</button>
+                <img src="${f}">
+            </div>`;
+    });
+}
+
+// MODAL DE LEITURA
+function abrirLeitura(id){
+    let l = livros.find(x => x.id === id);
+    let conteudo = `<h1 style="font-size:2.2rem; margin-bottom:10px">${l.titulo}</h1>
+                    <p style="color:var(--accent); font-weight:bold; margin-bottom:30px">Autor(a): ${l.autor}</p>`;
+    
+    l.capitulos.forEach(c => {
+        conteudo += `<div style="margin-bottom:40px">
+                        <h2 style="color:var(--accent); border-bottom:1px solid var(--glass-border); padding-bottom:10px; margin-bottom:20px">${c.titulo}</h2>
+                        <p style="line-height:1.8; font-size:1.15rem; color:#ddd; white-space: pre-wrap;">${c.texto}</p>
+                    </div>`;
+    });
+    
+    document.getElementById("conteudoLeitura").innerHTML = conteudo;
+    document.getElementById("modalLeitura").classList.add("active");
+}
+
+function fecharModal(){ document.getElementById("modalLeitura").classList.remove("active"); }
+
+// LÓGICA DE FOTOS
+document.getElementById("inputFotos").addEventListener("change", function(e){
+    for(let file of e.target.files){
+        let reader = new FileReader();
+        reader.onload = (event) => {
+            fotosArray.push(event.target.result);
+            localStorage.setItem("capilivros_fotos", JSON.stringify(fotosArray));
+            renderizarTudo();
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+function excluirFoto(index){
+    fotosArray.splice(index, 1);
+    localStorage.setItem("capilivros_fotos", JSON.stringify(fotosArray));
+    renderizarTudo();
+}
+
+// INICIALIZAÇÃO
+renderizarTudo();
+</script>
+</body>
+</html>
